@@ -1,0 +1,31 @@
+{% extends 'records/layout.html' %}
+{% block title %}
+Customers
+{% endblock %}
+
+{% block header %}
+<h1>Customers</h1>
+{% endblock %}
+{% block body %}
+<div class="search-bg">
+    <div class="search-div">
+        <form action="" method="get">
+            <input type="search" id="search-customers" placeholder="Search by name or cpf" name="q" value="{{query}}">
+            <button type="submit">Search</button>
+        </form>
+        {% for customer in customers %}
+        <a href="{% url 'records:customer' customer.id %}" class="customer-listing">
+            <button>
+                <div>
+                    <strong>{{customer.name}} {{customer.surname}}</strong>
+                    <div>
+                        <span>birthday: </span><span>{{customer.birthday}}</span>
+                        <span>cpf: </span><span>{{customer.cpf}}</span>
+                    </div>
+                </div>
+            </button>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

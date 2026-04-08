@@ -1,0 +1,55 @@
+{% extends 'records/layout.html' %} {% load static %} {% block title %}Appointments{% endblock %}
+{% block header %}
+<h1>Appointments</h1>
+{% endblock %} {% block body %}
+<aside class="filter">
+  <h2>Filter</h2>
+    <form action="{% url 'records:appointments' %}" method="get">
+      <input type="text" name="qcustomer" value="{{request.GET.qcustomer}}">
+      <input type="date" name="qdate" value="{{request.GET.qdate}}">
+      <input type="text" name="qservice" value="{{request.GET.qservice}}">
+      <button type="submit">Filter</button>
+    </form>
+    <button class="add-btn" data-modal="appointment-modal">New Appointment</button>
+</aside>
+<div class="appointments">
+  {% if appointments %}
+    {% for i in appointments %}
+    <div class="appointment" data-customer="{{i.customer.id}}" data-id="{{i.id}}" data-itemtype="appointment" data-date="{{i.date|date:'Y-m-d'}}" data-start_time="{{i.start_time|time:'H:i'}}" data-end_time="{{i.end_time | time:'H:i'}}" data-service="{{i.service}}" data-status="{{i.status}}" data-notes="{{i.notes}}">
+      <div class="appointment-header">
+        <h3>{{i.customer}}</h3>
+        <span>{{i.date|date:'d/m/Y'}}</span>
+      </div>  
+      <div class="appointment-body">
+        <span>Start time: {{i.start_time|time:'H:i'}}</span>
+        <span>Service: {{i.service}}</span>
+        <span>Status: {{i.status}}</span>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+  
+  {%endif%}
+
+</div>
+<div class="modal-ol" style="display: none;">
+    <div class="modal" id="appointment-modal" style="display: none">
+      <h2>Appointment</h2>
+      <form method="post">
+        <input type="hidden" name="id" />
+        {% csrf_token %} {{form}}
+        <button
+          class="save-btn"
+          data-customerid="{{customer.id}}"
+          data-type="appointment"
+        >
+          Save
+        </button>
+      </form>
+      <button class="delete-btn" data-itemtype="appointment" style="display: none">Delete</button>
+      <button class="edit-btn" style="display: none">Edit</button>
+      <button class="close-btn" >Close</button>
+    </div>
+</div>  
+<script type="module" src="{% static 'records/appointments.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'records/layout.html' %}
+{% block title %}
+Edit record
+{% endblock %}
+
+{% block header %}
+<h1>Edit Record</h1>
+{% endblock %}
+
+{% block body %}
+
+<form action="{% url 'records:edit_record' customer.id %}" method="post">
+    <div class="forms">
+        {% csrf_token %}
+        <div>
+            <h2>Personal info</h2>
+            {{customer_form}}
+        </div>
+        <div>
+            <h2>Address</h2>
+            {{address_form}}
+        </div>
+        <div>
+            <h2>Health Record</h2>
+            {{hr_form}}
+        </div>
+    </div>
+<input type="submit">
+</form>
+<a href="{% url 'records:customer' customer.id %}"><button id="cancel-btn">Cancel</button></a>
+{% endblock %}

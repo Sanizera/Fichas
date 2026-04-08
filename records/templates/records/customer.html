@@ -1,0 +1,228 @@
+{% extends 'records/layout.html' %} {% block title %} customer view {%endblock%}
+{% load static %} {% block header %}
+  <h1>{{customer}}</h1>
+
+{% endblock %} {% block body %}
+
+<aside id="side_data">
+  <h2>Personal data</h2>
+  <div><strong>cpf: </strong><span>{{customer.cpf}}</span></div>
+  <div><strong>birthday: </strong><span>{{customer.birthday}}</span></div>
+  <div><strong>profession: </strong><span>{{customer.profession}}</span></div>
+  <div><strong>occupation: </strong><span>{{customer.occupation}}</span></div>
+  <div><strong>indicated by: </strong><span>{{customer.indication}}</span></div>
+  {% if customer.religion %}
+  <div><strong>religion: </strong><span>{{customer.religion}}</span></div>
+  {% endif %}
+  <div>
+    <strong>phone number: </strong><span>{{customer.phone_number}}</span>
+  </div>
+  <div><strong>email: </strong><span>{{customer.email}}</span></div>
+
+  <h2>Address</h2>
+  <div><strong>Postal Code: </strong><span>{{customer.address.cep}}</span></div>
+  <div><strong>State: </strong><span>{{customer.address.state}}</span></div>
+  <div><strong>City: </strong><span>{{customer.address.city}}</span></div>
+  <div>
+    <strong>District: </strong><span>{{customer.address.district}}</span>
+  </div>
+  <div><strong>Street: </strong><span>{{customer.address.street}}</span></div>
+  <div><strong>Number: </strong><span>{{customer.address.number}}</span></div>
+  {% if customer.address.complement %}
+  <div>
+    <strong>Complement: </strong><span>{{customer.address.complement}}</span>
+  </div>
+  {% endif %}
+  <a href="{% url 'records:edit_record' customer.id %}"><button>Edit record</button></a>
+  <a href="{% url 'records:appointments' %}?qcustomer={{customer}}"><button>Appointments</button></a>
+</aside>
+<div id="main_data">
+  <h2>Health Record</h2>
+  <div class="lists">
+    <div class="list" style="justify-content: start;">
+      <h3>Infos</h3>
+      <div>
+        <strong>Blood Pressure: </strong
+        ><span>{{customer.health_record.blood_pressure}}</span>
+      </div>
+
+      <div>
+        <strong>Diabetes: </strong>
+        <span>
+          {% if customer.health_record.diabetes %} since
+          {{customer.health_record.diabetes_duration}}. {% else %} No diabetes.
+          {% endif %}
+        </span>
+      </div>
+
+      {% if customer.health_record.notes %}
+      <div>
+        <strong>Notes: </strong><span>{{customer.health_record.notes}}</span>
+      </div>
+
+      {% endif %}
+    </div>
+
+    <div class="list" id="medication">
+      <h3>Medications</h3>
+      <ul class="list-ul">
+        {% for i in infos.medications %}
+        <div
+          class="listing-item"
+          data-id="{{i.id}}"
+          data-itemtype="med"
+          data-name="{{i.name}}"
+          data-duration="{{i.duration}}"
+          data-notes="{{i.notes}}"
+        >
+          <strong>{{i.name}}</strong>
+          <span>{{i.duration}}</span>
+        </div>
+        {% endfor %}
+      </ul>
+      <button class="add-btn" data-modal="med-modal">
+        + Add new Medication
+      </button>
+    </div>
+    <div class="list" id="surgery">
+      <h3>Surgeries</h3>
+      <ul class="list-ul">
+        {% for i in infos.surgeries %}
+        <div
+          class="listing-item"
+          data-id="{{i.id}}"
+          data-itemtype="surg"
+          data-name="{{i.name}}"
+          data-duration="{{i.duration}}"
+          data-notes="{{i.notes}}"
+        >
+          <strong>{{i.name}}</strong>
+          <span>{{i.duration}}</span>
+        </div>
+        {% endfor %}
+      </ul>
+      <button class="add-btn" data-modal="surg-modal">+ Add new Surgery</button>
+    </div>
+    <div class="list" id="injury">
+      <h3>Injuries</h3>
+      <ul class="list-ul">
+        {% for i in infos.injuries %}
+        <div
+          class="listing-item"
+          data-id="{{i.id}}"
+          data-itemtype="inj"
+          data-type="{{i.type}}"
+          data-duration="{{i.duration}}"
+          data-details="{{i.details}}"
+          data-notes="{{i.notes}}"
+        >
+          <strong>{{i.type}}</strong>
+          <span>{{i.duration}}</span>
+        </div>
+        {% endfor %}
+      </ul>
+      <button class="add-btn" data-modal="inj-modal">+ Add new Injury</button>
+    </div>
+    <div class="list" id="complaint">
+      <h3>Complaints</h3>
+      <ul class="list-ul">
+        {% for i in infos.complaints %}
+        <div
+          class="listing-item"
+          data-id="{{i.id}}"
+          data-itemtype="comp"
+          data-title="{{i.title}}"
+          data-description="{{i.description}}"
+          data-intensity="{{i.intensity}}"
+          data-started_at="{{i.started_at}}"
+          data-notes="{{i.notes}}"
+          data-created_at="{{i.created_at}}"
+        >
+          <strong>{{i.title}}</strong>
+          <span>{{i.started_at}}</span>
+        </div>
+        {% endfor %}
+      </ul>
+      <button class="add-btn" data-modal="comp-modal">
+        + Add new Complaint
+      </button>
+    </div>
+  </div>
+</div>
+<div class="models">
+  <div class="modal-ol" style="display: none">
+    <div class="modal" id="med-modal" style="display: none">
+      <h2>Medication Record</h2>
+      <form method="post">
+        <input type="hidden" name="id" />
+        {% csrf_token %} {{forms.med_form}}
+        <button
+          class="save-btn"  
+          data-customerid="{{customer.id}}"
+          data-type="medication"
+        >
+          Save
+        </button>
+      </form>
+      <button class="delete-btn" data-itemtype="med" style="display: none">Delete</button>
+      <button class="edit-btn" style="display: none">Edit</button>
+      <button class="close-btn" >Close</button>
+    </div>
+
+    <div class="modal" id="surg-modal" style="display: none">
+      <h2>Surgery Record</h2>
+      <form method="post">
+        <input type="hidden" name="id" />
+        {% csrf_token %} {{forms.surg_form}}
+        <button
+          class="save-btn"
+          data-customerid="{{customer.id}}"
+          data-type="surgery"
+        >
+          Save
+        </button>
+      </form>
+      <button class="delete-btn" data-itemtype="surg" style="display: none">Delete</button>
+      <button class="edit-btn" style="display: none">Edit</button>
+      <button class="close-btn" >Close</button>
+    </div> 
+
+    <div class="modal" id="inj-modal" style="display: none">
+      <h2>Injury Record</h2>
+      <form method="post">
+        <input type="hidden" name="id" />
+        {% csrf_token %} {{forms.inj_form}}
+        <button
+          class="save-btn"
+          data-customerid="{{customer.id}}"
+          data-type="injury"
+        >
+          Save
+        </button>
+      </form>
+      <button class="delete-btn"data-itemtype="inj" style="display: none">Delete</button>
+      <button class="edit-btn" style="display: none">Edit</button>
+      <button class="close-btn" >Close</button>
+    </div>
+
+    <div class="modal" id="comp-modal" style="display: none">
+      <h2>Complaint Record</h2>
+      <form method="post">
+        <input type="hidden" name="id" />
+        {% csrf_token %} {{forms.comp_form}}
+        <button
+          class="save-btn"
+          data-customerid="{{customer.id}}"
+          data-type="complaint"
+        >
+          Save
+        </button>
+      </form>
+      <button class="delete-btn" data-itemtype="comp" style="display: none">Delete</button>
+      <button class="edit-btn" style="display: none">Edit</button>
+      <button class="close-btn" >Close</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="{% static 'records/customer.js'%}"></script>
+{% endblock %}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="{% static 'records/styles.css' %}" />
+    <title>{% block title %}{% endblock %}</title>
+  </head>
+  <body>
+    <header>
+      <button class="menu-toggle" onclick="toggleMenu()">
+          ☰
+      </button>
+      {% block header %} {% endblock %}
+    </header>
+    <nav id="sideMenu" class="side-menu">
+      <div class="menu-header">
+        <h3>Navigation</h3>
+        <button class="close-menu" onclick="closeMenu()">×</button>
+      </div>
+      <ul>
+        <li><a href="{% url 'records:index' %}">Home</a></li>
+        <li><a href="{% url 'records:customers' %}">Customers</a></li>
+        <li><a href="{% url 'records:new_customer' %}">New customer</a></li>
+        <li><a href="{% url 'records:appointments' %}">Appointments</a></li>
+        {% if request.user.is_superuser %} <li><a href="{% url 'records:manage_users'%}">Users</a></li>{% endif %}
+        <li>
+          <form action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}
+            <button type="submit" style="border: none; background-color: white;">Logout</button>
+          </form>
+        </li>
+      </ul>
+    </nav>
+    <div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
+    <main>{% block body %} {% endblock %}</main>
+  </body>
+  <script>
+    function toggleMenu(){
+      document.getElementById('sideMenu').classList.toggle("active");
+      document.getElementById('menuOverlay').classList.toggle("active");
+    }
+    
+    function closeMenu(){
+      document.getElementById('sideMenu').classList.remove("active");
+      document.getElementById('menuOverlay').classList.remove("active");
+    }
+  </script>
+</html>

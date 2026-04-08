@@ -1,0 +1,62 @@
+{% extends 'records/layout.html' %}
+
+{% load static %}
+
+{% block title %}Manage Users{% endblock %}
+
+    {% block header %}
+    <h1>Manage Users</h1>
+    {% endblock %}
+
+    {% block body %}
+    <div class="users-container">    
+        <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="active">Active Users</button>
+            <button class="tab-btn" data-tab="pending">Pending Users</button>
+        </div>
+        <div class="active-users tab-content" id="active-tab">
+            <h2>Active Users</h2>
+            {% for i in active_users %}
+        <div class="user-card" data-username="{{i.username}}" data-email="{{i.email}}" data-is_approved="{{i.is_approved}}" data-is_superuser="{{i.is_superuser}}" data-is_staff="{{i.is_staff}}" data-id="{{i.id}}">
+            <strong>{{i.username}}</strong>
+            <p>{{i.email}}</p>
+        </div>
+        {%empty%}
+        <p id="active-p">There's no users yet</p>
+        {% endfor %}
+        
+    </div>
+    <div class="pending-users tab-content" id="pending-tab" style="display: none;">
+        <h2>Pending Users</h2>
+        {% for i in pending_users %}
+        <div class="user-card" id="{{i.id}}"data-username="{{i.username}}" data-email="{{i.email}}" data-is_approved="{{i.is_approved}}" data-is_superuser="{{i.is_superuser}}" data-is_staff="{{i.is_staff}}" data-id="{{i.id}}">
+            <strong>{{i.username}}</strong>
+            <p>{{i.email}}</p>
+        </div>
+        {% empty %}
+        <p id="pending-p">No users to approve</p>
+        {% endfor %}
+    </div>
+</div>
+<div class="modal-ol" style= "display: none;">
+    <div class="modal" id="modal">
+        <form method="put" id="edit-user-form">
+            {% csrf_token %}
+            <input type="hidden" name="id" id="id">
+
+            <label for="is_approved">Is approved</label>
+            <input type="checkbox" id="is_approved" name="is_approved">
+
+            <label for="is_superuser">Is superuser</label>
+            <input type="checkbox" id="is_superuser" name="is_superuser">
+            
+            <label for="is_staff">Is staff</label>
+            <input type="checkbox" id="is_staff" name="is_staff">
+            <button type ="button" class="save-btn">Apply</button>
+        </form>
+        <button class="close-btn">Close</button>
+    </div>
+    <script type="module" src="{% static 'records/users.js' %}"></script>
+</div>
+
+{% endblock %}
