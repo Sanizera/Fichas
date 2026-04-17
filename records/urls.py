@@ -11,7 +11,6 @@ urlpatterns = [
     path("delete_item/<str:itemtype>/<int:id>/", views.delete_item, name="delete_item"),
     path("appointments/<int:id>/", views.appointments, name="customer_appointments" ),
     path("appointments", views.appointments, name="appointments"),  
-    path("new_appointment", views.new_appointment, name="new_appointment"),
     path("appointment/<int:appointment>", views.test, name="appointment"),
     path('manage_users', views.manage_users, name='manage_users')
 ]
