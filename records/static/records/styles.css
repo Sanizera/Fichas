@@ -69,6 +69,7 @@ header {
   padding: 14px 16px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   background: #fff;
@@ -77,6 +78,20 @@ header {
 header h1 {
   margin: 0;
   font-size: 1.5rem;
+}
+
+.header-sub {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10px;
+}
+
+/* Ensure the .index placed in the header-sub is constrained like main */
+.header-sub .index {
+  width: 100%;
+  max-width: 1100px;
 }
 
 .menu-toggle {
@@ -228,14 +243,50 @@ main {
 }
 
 .index {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
-  justify-items: center;
+  justify-content: center;
+  align-items: center;
   width: 100%;
+  padding: 12px 0;
+}
+
+.index a {
+  display: inline-block;
 }
 
 .index button {
   min-width: 140px;
+}
+
+@media (max-width: 440px) {
+  /* On narrow screens make buttons stack but stay centered and readable */
+  .index {
+    gap: 10px;
+  }
+
+  .index button {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (min-width: 768px) {
+  /* Center the .index block relative to the viewport so visible content
+     remains centered even when a fixed 250px side-menu exists. This uses
+     a viewport-based offset and keeps buttons responsive. */
+  .index {
+    position: relative;
+    left: calc(50vw - 50%);
+    width: 100%;
+    max-width: 1100px; /* match main's max-width for consistent centering */
+  }
+
+  /* Limit the maximum width so the buttons don't stretch excessively */
+  .index button {
+    max-width: 320px;
+  }
 }
 
 aside {
