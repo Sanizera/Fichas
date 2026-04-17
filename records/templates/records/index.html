@@ -3,14 +3,17 @@
 Records
 {% endblock %}
 {% block header %}
-<h1>Customer Records</h1>
+    <h1>Customer Records</h1>
 {% endblock %}
-{% block body %}
+{% block header_sub %}
 <div class="index">
-<a href="{% url 'records:new_customer'%}"><button>New Customer</button></a>
-<a href="{% url 'records:customers'%}"><button>Customers</button></a>
-<a href="{% url 'records:appointments' %}"><button>Appointments</button></a>
+	<a href="{% url 'records:new_customer'%}"><button>New Customer</button></a>
+	<a href="{% url 'records:customers'%}"><button>Customers</button></a>
+	<a href="{% url 'records:appointments' %}"><button>Appointments</button></a>
 </div>
+{% endblock %}
 
+{% block body %}
 
 {% endblock %}
+
