@@ -1,6 +1,6 @@
 from . import models 
 from django import forms
-from django.forms import ModelForm, inlineformset_factory,HiddenInput
+from django.forms import ModelForm, HiddenInput
 
 class QueryForm(forms.Form):
     qcustomer = forms.CharField(label="Customer")
@@ -121,30 +121,3 @@ class ComplaintForm(ModelForm):
             'customer': HiddenInput()
         }
         
-#----------------------------
-# FORMSETS
-#----------------------------
-        
-MedicationFormSet = inlineformset_factory(
-    models.Customer, models.Medication,
-    form=MedicationForm,
-    extra=1
-)
-
-SurgeryFormSet = inlineformset_factory(
-    models.Customer, models.Surgery,
-    form=SurgeryForm,
-    extra=1
-)
-
-InjuryFormSet = inlineformset_factory(
-    models.Customer, models.Injury,
-    form=InjuryForm,
-    extra=1
-)
-
-ComplaintFormSet = inlineformset_factory(
-    models.Customer, models.Complaint,
-    form=ComplaintForm,
-    extra=1
-)
