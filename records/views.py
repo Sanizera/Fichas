@@ -9,13 +9,14 @@ import json
 from django.db.models import Q, Value
 from django.db.models.functions import Concat
 from django.urls import reverse 
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+@login_required
 def index(request):
-    if request.user.is_authenticated:
-        return render(request, 'records/index.html')
-    else:
-        return HttpResponseRedirect(reverse("accounts:login"))
+    return render(request, 'records/index.html')
+    
+@login_required
 def new_customer(request):
     if request.method == 'POST':
         customer_form = forms.CustomerForm(request.POST, prefix = 'c')
@@ -43,6 +44,7 @@ def new_customer(request):
         'hr_form': hr_form
     })
 
+@login_required
 def edit_record(request, id):
     customer = get_object_or_404(Customer, id = id)
     if request.method == 'POST':
@@ -68,7 +70,7 @@ def edit_record(request, id):
         'hr_form': hr_form
     })
     
-
+@login_required
 def customer(request, id):
     customer = get_object_or_404(Customer, id = id)
     forms_list = {
@@ -88,7 +90,8 @@ def customer(request, id):
         'forms': forms_list,
         'infos': infos
     })
-    
+
+@login_required 
 def add_item(request, id):
     if request.method != 'POST':
         return JsonResponse({"error": "only POST allowed"}, status = 405)
@@ -154,7 +157,8 @@ def add_item(request, id):
         },status = 200)
         
     return JsonResponse({"success": False, "errors": form.errors}, status = 400)
-        
+
+@login_required
 def customers(request):
     query = request.GET.get("q")
 
@@ -168,7 +172,8 @@ def customers(request):
         "customers": customers,
         "query": query
     })    
-    
+
+@login_required
 def delete_item(request, itemtype, id):
     match(itemtype):
         case "med":
@@ -201,6 +206,7 @@ def delete_item(request, itemtype, id):
             "success": False
         })
 
+@login_required
 def appointments(request, id=None ):
     form = forms.AppointmentForm()
     customer = request.GET.get("qcustomer")
