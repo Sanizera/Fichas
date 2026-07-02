@@ -10,6 +10,7 @@ from django.db.models import Q, Value
 from django.db.models.functions import Concat
 from django.urls import reverse 
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 
 # Create your views here.
 @login_required
@@ -263,7 +264,11 @@ def test(request, appointment):
     appointment = get_object_or_404(Appointment, id = appointment)
     return HttpResponse(appointment.start_time)     
 
+
+
 def manage_users(request):
+    if not request.user.is_staff:
+        raise PermissionDenied()
     active_users = User.objects.filter(is_approved = True)
     pending_users = User.objects.filter(is_approved = False)
     return render(request, 'records/users.html',{

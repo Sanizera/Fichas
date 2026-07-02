@@ -1,5 +1,7 @@
 from . import forms
 from django.http.response import HttpResponse, JsonResponse
+from django.contrib.auth.decorators import login_required
+from functools import wraps
 from records.models import Surgery, Medication, Injury, Complaint
 from datetime import date, datetime
 from decimal import Decimal
@@ -69,4 +71,3 @@ def save_customer_data(request):
     request.session.flush()
     
     return True
-
