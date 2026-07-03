@@ -1,5 +1,5 @@
 from django.db import models
-from localflavor.br.models import BRStateField, BRCPFField, BRPostalCodeField
+from localflavor.br.models import BRStateField, BRPostalCodeField
 from phonenumber_field.modelfields import PhoneNumberField # type: ignore
 from django.core.validators import MinValueValidator, MaxValueValidator
 from datetime import timedelta
@@ -9,8 +9,7 @@ class Customer(models.Model):
  
     name = models.CharField(max_length=16)
     surname = models.CharField(max_length=32)
-    cpf = models.IntegerField(max_length= 14, unique= True)#BRCPFField(unique=True)
-    birthday = models.DateField()
+    cpf = models.CharField(max_length= 14, unique= True)
     profession = models.CharField(max_length=32)
     occupation = models.CharField(max_length=32)
     indication_fk = models.ForeignKey(
@@ -121,7 +120,7 @@ class Appointment(models.Model):
     start_time = models.TimeField()
     end_time = models.TimeField()
     service = models.CharField(max_length=50)
-    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='0')
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='marked')
     notes = models.TextField(max_length=256, blank=True, null=True)
 
 
