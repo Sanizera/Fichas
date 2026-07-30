@@ -12,5 +12,7 @@ urlpatterns = [
     path("appointments/<int:id>/", views.appointments, name="customer_appointments" ),
     path("appointments", views.appointments, name="appointments"),  
     path("appointment/<int:appointment>", views.test, name="appointment"),
+    path("customer/<int:id>/new_appointment", views.new_appointment, name="new_appointment"),
     path('manage_users', views.manage_users, name='manage_users')
 ]
+    

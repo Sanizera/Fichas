@@ -11,7 +11,9 @@ from django.db.models.functions import Concat
 from django.urls import reverse 
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
+from .util import create_appointment, update_appointment
 
+from records.forms import AppointmentForm
 # Create your views here.
 @login_required
 def index(request):
@@ -275,3 +277,19 @@ def manage_users(request):
         "active_users":active_users,
         "pending_users":pending_users
     })
+
+@login_required
+def new_appointment(request, id):
+    if request.method != 'POST':
+        return JsonResponse({"error": "Bad Request", "message":"Only POST allowed"}, status=400)
+
+    appointment_id = request.POST.get("id")
+
+    if appointment_id:
+        return update_appointment(request, appointment_id)
+    else:
+        return create_appointment(request)
+
+
+    
+ 
