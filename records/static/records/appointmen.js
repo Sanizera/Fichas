@@ -59,6 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .then((result) => {
         data = result.item;
+        console.log(data)
         const grid = qs(".appointments");
         const newdiv = buildAppointment(data);
 
