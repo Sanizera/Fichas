@@ -1,11 +1,14 @@
 from . import forms
 from django.http.response import HttpResponse, JsonResponse
 from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404
 from functools import wraps
-from records.models import Surgery, Medication, Injury, Complaint
+from records.models import Appointment, Complaint, Injury, Medication, Surgery, Customer
 from datetime import date, datetime
 from decimal import Decimal
 from phonenumber_field.phonenumber import PhoneNumber
+
+
 
 def make_json_safe(data):
     safe = {}
@@ -71,3 +74,4 @@ def save_customer_data(request):
     request.session.flush()
     
     return True
+

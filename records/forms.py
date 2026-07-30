@@ -1,6 +1,6 @@
 from . import models 
 from django import forms
-from django.forms import ModelForm, HiddenInput
+from django.forms import HiddenInput, ModelForm, ValidationError
 
 class QueryForm(forms.Form):
     qcustomer = forms.CharField(label="Customer")
@@ -28,7 +28,7 @@ class AppointmentForm(ModelForm):
         widget=forms.DateInput(attrs={"type":"date"}),
         input_formats=["%Y-%m-%d"]
     )
-
+    
     class Meta:
         model = models.Appointment
         fields = [
@@ -40,6 +40,18 @@ class AppointmentForm(ModelForm):
             "status",
             "notes",
         ]
+
+    def clean(self):
+        self.cleaned_data = super().clean()
+
+        self.start_time = self.cleaned_data.get("start_time")        
+        self.end_time = self.cleaned_data.get("end_time")
+
+        if self.start_time and self.end_time and self.start_time >= self.end_time:
+            raise forms.ValidationError("end time must be later than start time.")
+
+        return self.cleaned_data
+
             
 class AddressForm(ModelForm):
     class Meta:

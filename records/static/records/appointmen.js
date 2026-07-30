@@ -40,13 +40,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function handleSave(customerId, data, formData, button) {
-    fetch(`/customer/${customerId}/add/`, {
+
+    fetch(`/customer/${data.customer}/new_appointment`, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        "X-CSRFToken": formData.get("csrfmiddlewaretoken"),
+        "X-CSRFToken": data.csrfmiddlewaretoken,
       },
-      body: JSON.stringify(data),
+      // body: JSON.stringify(data),
+      body: formData
     })
       .then((response) => {
         if (!response.ok) {
