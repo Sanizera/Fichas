@@ -197,6 +197,14 @@ def customers(request):
 
 @login_required
 def delete_item(request, itemtype, id):
+    if request.method != "DELETE":
+        return JsonResponse(
+            {
+                "error":"Method Not Allowed",
+                "message": "Only DELETE method allowed",
+                "success": False
+            }, status = 405
+        )
     match(itemtype):
         case "med":
             item = Medication
@@ -212,21 +220,21 @@ def delete_item(request, itemtype, id):
             item = Appointment 
         case _:
             return JsonResponse({
-                "error": "invalid type",
-                "success": False
-            })
-    try:
-        item = get_object_or_404(item, id= id)
-        item.delete()
-        return JsonResponse({
-            "success": True,
-            "message": "item deleted"
-        })
-    except:
-        return JsonResponse({   
-            "error": "delete failed",
-            "success": False
-        })
+                    "error": "Bad Request",
+                    "message": "Invalid item Type",
+                    "success": False
+                    }, 
+                status = 400
+                )
+ 
+    item = get_object_or_404(item, id= id)
+    item.delete()
+    return JsonResponse({
+        "success": True,
+        "message": "item deleted"
+        },
+    status = 200
+    )
 
 @login_required
 def appointments(request, id=None ):
