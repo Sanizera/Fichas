@@ -97,14 +97,26 @@ def customer(request, id):
 @login_required 
 def add_item(request, id):
     if request.method != 'POST':
-        return JsonResponse({"error": "only POST allowed"}, status = 405)
-    
+        return JsonResponse(
+            {
+                "error": "Method Not Allowed",
+                "message": "Only Post Allowed"
+            },
+            status = 405
+        )
     try: 
         data = json.loads(request.body)
     except: 
-        return JsonResponse({"error": "invalid JSON"}, status=400)
+        return JsonResponse(
+                {
+                    "error": "Bad Request",
+                    "message": "Invalid JSON"
+                },
+                status=400
+            )
     
     item_type = data.get("fieldtype")
+    
     item_id = data.get("id")
     customer = get_object_or_404(Customer, id =id)
     
@@ -117,6 +129,13 @@ def add_item(request, id):
         "complaint": (forms.ComplaintForm, models.Complaint),
         "appointment": (forms.AppointmentForm, models.Appointment)
     }
+    if item_type not in form_map:
+        return JsonResponse(
+            {
+                "error": "Bad Request",
+                "message": "Invalid item_type"
+            },
+            status=400)
     FormClass, ModelClass = form_map[item_type]
     
     instance = None
