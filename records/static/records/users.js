@@ -12,7 +12,7 @@ function editUser(id, form) {
   const data = Object.fromEntries(formData.entries());
 
   data.is_approved = form.querySelector("[name='is_approved']").checked;
-  data.is_staff = form.querySelector("[name='is_staff").checked;
+  data.is_staff = form.querySelector("[name='is_staff']").checked;
 
   return fetch(`/accounts/edit_user/${id}/`, {
     method: "PUT",

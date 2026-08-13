@@ -12,5 +12,7 @@ class User(AbstractUser):
         if self.is_staff:
             self.is_approved = True
 
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return self.username
