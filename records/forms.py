@@ -11,6 +11,9 @@ class CustomerForm(ModelForm):
     class Meta:
         model = models.Customer
         fields = "__all__"
+        error_messages = {
+            "name": {"required": "Inform a name"}
+        }
 
 class AppointmentForm(ModelForm):
 
